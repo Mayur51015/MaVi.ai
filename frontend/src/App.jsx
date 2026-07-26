@@ -86,7 +86,9 @@ const AppContent = () => {
             element={
               <ProtectedRoute>
                 <SocketProvider>
-                  <Chat />
+                  <WorkspaceProvider>
+                    <WorkspaceDashboard />
+                  </WorkspaceProvider>
                 </SocketProvider>
               </ProtectedRoute>
             }

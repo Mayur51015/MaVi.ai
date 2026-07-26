@@ -25,7 +25,7 @@ const Login = () => {
     try {
       await login(username.trim(), password);
       toast.success('Welcome back! 👋');
-      navigate('/chat');
+      navigate('/workspace');
     } catch (error) {
       toast.error(error.response?.data?.message || 'Login failed');
     } finally {

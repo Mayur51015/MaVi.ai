@@ -42,7 +42,7 @@ const Register = () => {
     try {
       await register(username.trim(), password);
       toast.success('Account created successfully! 🎉');
-      navigate('/chat');
+      navigate('/workspace');
     } catch (error) {
       toast.error(error.response?.data?.message || 'Registration failed');
     } finally {
