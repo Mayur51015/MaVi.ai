@@ -38,7 +38,11 @@ const itemVariants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.3, ease: 'easeOut' } },
 };
 
-const WorkspaceDashboardContent = ({ onOpenCreateWorkspace, onOpenJoinWorkspace }) => {
+const WorkspaceDashboardContent = ({
+  onOpenCreateWorkspace,
+  onOpenJoinWorkspace,
+  onOpenMembers,
+}) => {
   const { workspaces, activeTab, loadingWorkspaces } = useWorkspace();
 
   if (loadingWorkspaces) {
@@ -59,6 +63,7 @@ const WorkspaceDashboardContent = ({ onOpenCreateWorkspace, onOpenJoinWorkspace 
         <EmptyWorkspaceOS
           onOpenCreateWorkspace={onOpenCreateWorkspace}
           onOpenJoinWorkspace={onOpenJoinWorkspace}
+          onOpenMembers={onOpenMembers}
         />
       </div>
     );
@@ -73,30 +78,31 @@ const WorkspaceDashboardContent = ({ onOpenCreateWorkspace, onOpenJoinWorkspace 
           variants={containerVariants}
           initial="hidden"
           animate="visible"
-          className="space-y-6 p-6 md:p-8 max-w-[1650px] mx-auto"
+          className="space-y-6 p-6 md:p-8 max-w-[1700px] mx-auto"
         >
-          {/* Welcome Banner */}
+          {/* 1. Welcome Banner & Quick Actions Bar */}
           <motion.div variants={itemVariants}>
             <HeroBannerOS
               onOpenCreateWorkspace={onOpenCreateWorkspace}
               onOpenJoinWorkspace={onOpenJoinWorkspace}
+              onOpenMembers={onOpenMembers}
             />
           </motion.div>
 
-          {/* 8 Responsive KPI Metric Cards */}
+          {/* 2. Core 5 Statistics Cards */}
           <motion.div variants={itemVariants}>
             <MetricsGridOS />
           </motion.div>
 
-          {/* Main Workspace Layout & Right Dock Panel */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {/* 3. Main Workspace Grid & Right Productivity Panel */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
             {/* Left Column: Workspaces Directory & Real-time Activity Feed */}
             <motion.div variants={itemVariants} className="lg:col-span-2 space-y-6">
               <WorkspaceGridOS />
               <ActivityFeedOS />
             </motion.div>
 
-            {/* Right Dock Panel */}
+            {/* Right Dock Productivity Panel */}
             <motion.div variants={itemVariants} className="lg:col-span-1">
               <RightPanelOS />
             </motion.div>
@@ -129,18 +135,19 @@ const WorkspaceDashboardContent = ({ onOpenCreateWorkspace, onOpenJoinWorkspace 
           variants={containerVariants}
           initial="hidden"
           animate="visible"
-          className="space-y-6 p-6 md:p-8 max-w-[1650px] mx-auto"
+          className="space-y-6 p-6 md:p-8 max-w-[1700px] mx-auto"
         >
           <motion.div variants={itemVariants}>
             <HeroBannerOS
               onOpenCreateWorkspace={onOpenCreateWorkspace}
               onOpenJoinWorkspace={onOpenJoinWorkspace}
+              onOpenMembers={onOpenMembers}
             />
           </motion.div>
           <motion.div variants={itemVariants}>
             <MetricsGridOS />
           </motion.div>
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
             <motion.div variants={itemVariants} className="lg:col-span-2 space-y-6">
               <WorkspaceGridOS />
               <ActivityFeedOS />

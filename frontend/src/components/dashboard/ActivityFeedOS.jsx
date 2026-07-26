@@ -7,6 +7,7 @@ import {
   Sparkles,
   CheckCircle2,
   Clock,
+  Activity,
 } from 'lucide-react';
 
 const ActivityFeedOS = () => {
@@ -65,13 +66,21 @@ const ActivityFeedOS = () => {
     activeFilter === 'all' ? activities : activities.filter((a) => a.type === activeFilter);
 
   return (
-    <div className="p-6 rounded-2xl bg-[#111827] border border-slate-800/80 space-y-4">
+    <div className="p-6 rounded-3xl bg-[#111827] border border-slate-800/90 shadow-2xl space-y-4">
       {/* Header & Filter Tabs */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-slate-800/80">
-        <h3 className="font-bold text-base text-slate-100 flex items-center gap-2">
-          <span>Real-time Workspace Activity</span>
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        </h3>
+        <div className="flex items-center gap-3">
+          <div className="p-2 rounded-xl bg-cyan-500/10 text-cyan-400">
+            <Activity className="w-5 h-5" />
+          </div>
+          <div>
+            <h3 className="text-base font-extrabold text-slate-100 flex items-center gap-2">
+              Recent Workspace Activity
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            </h3>
+            <p className="text-xs text-slate-400">Real-time stream of team events and updates.</p>
+          </div>
+        </div>
 
         {/* Tab Filter Pills */}
         <div className="flex flex-wrap items-center gap-1.5 overflow-x-auto max-w-full">
@@ -101,20 +110,20 @@ const ActivityFeedOS = () => {
           return (
             <div
               key={act.id}
-              className="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800/60 flex items-center justify-between gap-4 hover:border-slate-700/80 transition-colors"
+              className="p-4 rounded-2xl bg-slate-950/60 border border-slate-800/60 flex items-center justify-between gap-4 hover:border-slate-700/80 transition-colors"
             >
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-slate-800 flex items-center justify-center shrink-0">
-                  <Icon className={`w-4 h-4 ${act.color}`} />
+              <div className="flex items-center gap-3.5">
+                <div className="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center shrink-0">
+                  <Icon className={`w-4.5 h-4.5 ${act.color}`} />
                 </div>
                 <div>
-                  <p className="text-xs font-semibold text-slate-200">{act.title}</p>
-                  <p className="text-[10px] text-slate-500">By {act.author}</p>
+                  <p className="text-xs font-bold text-slate-200">{act.title}</p>
+                  <p className="text-[11px] text-slate-400 font-mono">By {act.author}</p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-1 text-[10px] text-slate-500 font-mono shrink-0">
-                <Clock className="w-3 h-3 text-slate-500" />
+              <div className="flex items-center gap-1 text-[11px] text-slate-400 font-mono shrink-0">
+                <Clock className="w-3.5 h-3.5 text-slate-500" />
                 <span>{act.time}</span>
               </div>
             </div>
