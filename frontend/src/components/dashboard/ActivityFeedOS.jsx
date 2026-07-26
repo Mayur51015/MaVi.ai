@@ -1,140 +1,86 @@
-import React, { useState } from 'react';
-import {
-  GitCommit,
-  MessageSquare,
-  FileText,
-  Video,
-  Sparkles,
-  CheckCircle2,
-  Clock,
-  Activity,
-} from 'lucide-react';
+import React from 'react';
+import { GitCommit, CheckSquare, Video, FileText } from 'lucide-react';
 
 const ActivityFeedOS = () => {
-  const [activeFilter, setActiveFilter] = useState('all');
-
-  const filters = [
-    { id: 'all', label: 'All Activity' },
-    { id: 'commits', label: 'Commits', icon: GitCommit },
-    { id: 'chats', label: 'Chats', icon: MessageSquare },
-    { id: 'files', label: 'Files', icon: FileText },
-    { id: 'meetings', label: 'Meetings', icon: Video },
-    { id: 'ai', label: 'AI Summaries', icon: Sparkles },
-    { id: 'tasks', label: 'Tasks', icon: CheckCircle2 },
-  ];
-
   const activities = [
     {
       id: '1',
-      type: 'commits',
-      title: 'Pushed commit "Fix CORS headers and update task schema"',
-      author: '@mayur',
-      time: '12 minutes ago',
+      title: 'Push to main',
+      subtitle: 'Mayur Khandare • 2m ago',
+      badge: 'Commit',
+      badgeStyle: 'bg-purple-600/30 text-purple-300 border-purple-500/40',
       icon: GitCommit,
-      color: 'text-cyan-400',
+      iconBg: 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30',
     },
     {
       id: '2',
-      type: 'ai',
-      title: 'Generated AI Summary for Sprint Planning Sync',
-      author: 'Gemini AI',
-      time: '45 minutes ago',
-      icon: Sparkles,
-      color: 'text-purple-400',
+      title: 'New task created',
+      desc: 'Design login page for mobile',
+      subtitle: 'Rohit Sharma • 15m ago',
+      badge: 'Task',
+      badgeStyle: 'bg-blue-600/30 text-blue-300 border-blue-500/40',
+      icon: CheckSquare,
+      iconBg: 'bg-blue-500/20 text-blue-400 border border-blue-500/30',
     },
     {
       id: '3',
-      type: 'tasks',
-      title: 'Completed task "Setup MongoDB indexes for workspaces"',
-      author: '@alex',
-      time: '2 hours ago',
-      icon: CheckCircle2,
-      color: 'text-emerald-400',
+      title: 'Meeting completed',
+      desc: 'Sprint Planning',
+      subtitle: 'Team • 1h ago',
+      badge: 'Meeting',
+      badgeStyle: 'bg-pink-600/30 text-pink-300 border-pink-500/40',
+      icon: Video,
+      iconBg: 'bg-purple-500/20 text-purple-400 border border-purple-500/30',
     },
     {
       id: '4',
-      type: 'files',
-      title: 'Uploaded architecture_design_v2.pdf to Smart File Hub',
-      author: '@mayur',
-      time: '3 hours ago',
+      title: 'File uploaded',
+      desc: 'project-spec.pdf',
+      subtitle: 'Priya Patel • 2h ago',
+      badge: 'File',
+      badgeStyle: 'bg-amber-600/30 text-amber-300 border-amber-500/40',
       icon: FileText,
-      color: 'text-blue-400',
+      iconBg: 'bg-amber-500/20 text-amber-400 border border-amber-500/30',
     },
   ];
 
-  const filtered =
-    activeFilter === 'all' ? activities : activities.filter((a) => a.type === activeFilter);
-
   return (
-    <div className="p-6 rounded-3xl bg-[#111827] border border-slate-800/90 shadow-2xl space-y-4">
-      {/* Header & Filter Tabs */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-slate-800/80">
-        <div className="flex items-center gap-3">
-          <div className="p-2 rounded-xl bg-cyan-500/10 text-cyan-400">
-            <Activity className="w-5 h-5" />
-          </div>
-          <div>
-            <h3 className="text-base font-extrabold text-slate-100 flex items-center gap-2">
-              Recent Workspace Activity
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            </h3>
-            <p className="text-xs text-slate-400">Real-time stream of team events and updates.</p>
-          </div>
-        </div>
-
-        {/* Tab Filter Pills */}
-        <div className="flex flex-wrap items-center gap-1.5 overflow-x-auto max-w-full">
-          {filters.map((f) => {
-            const isActive = activeFilter === f.id;
-            return (
-              <button
-                key={f.id}
-                onClick={() => setActiveFilter(f.id)}
-                className={`px-3 py-1 rounded-xl text-xs font-semibold transition-all ${
-                  isActive
-                    ? 'bg-purple-600 text-white shadow-md shadow-purple-500/20'
-                    : 'bg-slate-900 text-slate-400 hover:text-slate-200 hover:bg-slate-800'
-                }`}
-              >
-                {f.label}
-              </button>
-            );
-          })}
-        </div>
+    <div className="p-5 rounded-2xl bg-[#0F1524] border border-[#1E283D] space-y-4 text-left">
+      {/* Header */}
+      <div className="flex items-center justify-between">
+        <h3 className="font-extrabold text-sm text-white">Recent Activity</h3>
+        <button className="text-xs font-bold text-slate-400 hover:text-white">
+          Filter
+        </button>
       </div>
 
-      {/* Activity Timeline List */}
-      <div className="space-y-3">
-        {filtered.map((act) => {
+      {/* Activity List */}
+      <div className="space-y-2.5">
+        {activities.map((act) => {
           const Icon = act.icon;
           return (
             <div
               key={act.id}
-              className="p-4 rounded-2xl bg-slate-950/60 border border-slate-800/60 flex items-center justify-between gap-4 hover:border-slate-700/80 transition-colors"
+              className="flex items-center justify-between p-3 rounded-xl bg-[#141A29] border border-[#1E283D] hover:border-purple-500/40 transition-colors"
             >
-              <div className="flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center shrink-0">
-                  <Icon className={`w-4.5 h-4.5 ${act.color}`} />
+              <div className="flex items-center gap-3">
+                <div className={`p-2 rounded-xl shrink-0 ${act.iconBg}`}>
+                  <Icon className="w-4 h-4" />
                 </div>
                 <div>
-                  <p className="text-xs font-bold text-slate-200">{act.title}</p>
-                  <p className="text-[11px] text-slate-400 font-mono">By {act.author}</p>
+                  <p className="text-xs font-bold text-slate-100">
+                    {act.title} {act.desc && <span className="font-normal text-slate-300">- {act.desc}</span>}
+                  </p>
+                  <span className="text-[10px] text-slate-400 block font-mono">{act.subtitle}</span>
                 </div>
               </div>
 
-              <div className="flex items-center gap-1 text-[11px] text-slate-400 font-mono shrink-0">
-                <Clock className="w-3.5 h-3.5 text-slate-500" />
-                <span>{act.time}</span>
-              </div>
+              <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${act.badgeStyle}`}>
+                {act.badge}
+              </span>
             </div>
           );
         })}
-
-        {filtered.length === 0 && (
-          <div className="p-8 text-center text-xs text-slate-500 font-medium">
-            No activity logged for this filter yet.
-          </div>
-        )}
       </div>
     </div>
   );

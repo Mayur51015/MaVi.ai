@@ -1,108 +1,125 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import {
-  Building2,
+  Plus,
   FolderKanban,
-  CheckSquare,
+  CheckCircle2,
   MessageSquare,
   Calendar,
-  TrendingUp,
 } from 'lucide-react';
 import { useWorkspace } from '../../context/WorkspaceContext';
 
 const MetricsGridOS = () => {
-  const { workspaces, activeWorkspace, projects } = useWorkspace();
+  const { workspaces, projects } = useWorkspace();
 
   const metrics = [
     {
       id: 'workspaces',
       title: 'Active Workspaces',
-      value: workspaces.length || 1,
-      trend: '+1 this week',
-      icon: Building2,
-      color: 'from-purple-500 to-indigo-600',
-      borderColor: 'hover:border-purple-500/50',
+      value: workspaces.length || 7,
+      trend: '+12% this week',
+      trendColor: 'text-emerald-400',
+      icon: Plus,
+      iconBg: 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30',
+      sparklineColor: '#10B981',
+      sparklinePath: 'M0 25 Q15 10 30 20 T60 5 T90 15 T120 2',
     },
     {
       id: 'projects',
       title: 'Projects',
-      value: projects.length || 3,
-      trend: '2 active sprints',
+      value: projects.length || 24,
+      trend: '+8% this week',
+      trendColor: 'text-purple-400',
       icon: FolderKanban,
-      color: 'from-indigo-500 to-cyan-500',
-      borderColor: 'hover:border-indigo-500/50',
+      iconBg: 'bg-purple-500/20 text-purple-400 border border-purple-500/30',
+      sparklineColor: '#8B5CF6',
+      sparklinePath: 'M0 20 Q15 25 30 15 T60 10 T90 18 T120 4',
     },
     {
       id: 'tasks',
       title: 'Tasks',
-      value: 12,
-      trend: '4 completed today',
-      icon: CheckSquare,
-      color: 'from-emerald-500 to-teal-600',
-      borderColor: 'hover:border-emerald-500/50',
+      value: 156,
+      trend: '+18% this week',
+      trendColor: 'text-cyan-400',
+      icon: CheckCircle2,
+      iconBg: 'bg-cyan-500/20 text-cyan-400 border border-cyan-500/30',
+      sparklineColor: '#06B6D4',
+      sparklinePath: 'M0 22 Q15 18 30 24 T60 8 T90 12 T120 3',
     },
     {
       id: 'unread',
       title: 'Unread Messages',
-      value: 3,
-      trend: 'Channel chats',
+      value: 23,
+      trend: '+5% this week',
+      trendColor: 'text-amber-400',
       icon: MessageSquare,
-      color: 'from-rose-500 to-pink-600',
-      borderColor: 'hover:border-rose-500/50',
+      iconBg: 'bg-amber-500/20 text-amber-400 border border-amber-500/30',
+      sparklineColor: '#F59E0B',
+      sparklinePath: 'M0 15 Q15 22 30 12 T60 18 T90 8 T120 5',
     },
     {
       id: 'meetings',
       title: 'Meetings',
-      value: 2,
-      trend: 'Next at 2:00 PM',
+      value: 6,
+      trend: 'Today',
+      trendColor: 'text-indigo-400',
       icon: Calendar,
-      color: 'from-amber-500 to-orange-500',
-      borderColor: 'hover:border-amber-500/50',
+      iconBg: 'bg-indigo-500/20 text-indigo-400 border border-indigo-500/30',
+      isBarChart: true,
     },
   ];
 
   return (
-    <div className="space-y-3">
-      <div className="flex items-center justify-between">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 font-mono">
-          System Overview & Statistics
-        </h3>
-        <span className="text-[11px] text-purple-400 font-semibold font-mono">Live Metrics</span>
-      </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-        {metrics.map((m) => {
-          const Icon = m.icon;
-          return (
-            <motion.div
-              key={m.id}
-              whileHover={{ y: -3, transition: { duration: 0.2 } }}
-              className={`p-4 rounded-2xl bg-[#111827] border border-slate-800/90 ${m.borderColor} shadow-xl flex flex-col justify-between group transition-all duration-200 select-none`}
-            >
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-bold text-slate-300 group-hover:text-slate-100 transition-colors truncate">
-                  {m.title}
-                </span>
-                <div
-                  className={`w-9 h-9 rounded-xl bg-gradient-to-tr ${m.color} flex items-center justify-center text-white shadow-md shrink-0`}
-                >
-                  <Icon className="w-4.5 h-4.5" />
-                </div>
+    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+      {metrics.map((m) => {
+        const Icon = m.icon;
+        return (
+          <motion.div
+            key={m.id}
+            whileHover={{ y: -3, transition: { duration: 0.2 } }}
+            className="p-4 rounded-2xl bg-[#0F1524] border border-[#1E283D] hover:border-purple-500/50 shadow-xl flex flex-col justify-between select-none text-left"
+          >
+            {/* Top Row: Icon + Title */}
+            <div className="flex items-center gap-2.5 mb-2">
+              <div className={`p-1.5 rounded-lg shrink-0 ${m.iconBg}`}>
+                <Icon className="w-4 h-4" />
               </div>
+              <span className="text-xs font-bold text-slate-300 truncate">{m.title}</span>
+            </div>
 
-              <div>
-                <div className="text-2xl md:text-3xl font-black text-slate-100 tracking-tight truncate">
-                  {m.value}
+            {/* Big Value */}
+            <div className="text-3xl font-black text-white tracking-tight mb-2">
+              {m.value}
+            </div>
+
+            {/* Bottom Row: Trend + Sparkline Chart */}
+            <div className="flex items-center justify-between pt-1">
+              <span className={`text-[11px] font-bold ${m.trendColor}`}>{m.trend}</span>
+
+              {/* Sparkline Graph */}
+              {!m.isBarChart ? (
+                <svg className="w-16 h-6 overflow-visible" viewBox="0 0 120 30">
+                  <path
+                    d={m.sparklinePath}
+                    fill="none"
+                    stroke={m.sparklineColor}
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              ) : (
+                /* Mini Bar Chart for Meetings */
+                <div className="flex items-end gap-1 h-5">
+                  <div className="w-1 bg-indigo-500 h-3 rounded-full" />
+                  <div className="w-1 bg-indigo-400 h-5 rounded-full" />
+                  <div className="w-1 bg-indigo-500 h-2 rounded-full" />
+                  <div className="w-1 bg-indigo-400 h-4 rounded-full" />
                 </div>
-                <div className="flex items-center gap-1.5 mt-1.5 text-xs font-semibold text-purple-400 font-mono">
-                  <TrendingUp className="w-3 h-3 shrink-0 text-purple-400" />
-                  <span className="truncate">{m.trend}</span>
-                </div>
-              </div>
-            </motion.div>
-          );
-        })}
-      </div>
+              )}
+            </div>
+          </motion.div>
+        );
+      })}
     </div>
   );
 };

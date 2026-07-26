@@ -1,19 +1,9 @@
 import React from 'react';
-import { Plus, Key, Users, Sparkles, Activity, Clock, CheckSquare } from 'lucide-react';
+import { Plus, Play, Users, Sparkles, Rocket } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
-import { useWorkspace } from '../../context/WorkspaceContext';
-import Button from '../ui/Button';
 
 const HeroBannerOS = ({ onOpenCreateWorkspace, onOpenJoinWorkspace, onOpenMembers }) => {
   const { user } = useAuth();
-  const { activeWorkspace } = useWorkspace();
-
-  const getTimeOfDayGreeting = () => {
-    const hour = new Date().getHours();
-    if (hour < 12) return 'Good morning';
-    if (hour < 18) return 'Good afternoon';
-    return 'Good evening';
-  };
 
   const getCleanName = () => {
     if (user?.displayName && !user.displayName.includes('@')) return user.displayName;
@@ -23,72 +13,64 @@ const HeroBannerOS = ({ onOpenCreateWorkspace, onOpenJoinWorkspace, onOpenMember
   };
 
   return (
-    <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#111827] via-[#1E1B4B] to-[#0F172A] border border-slate-800/90 p-6 md:p-8 text-slate-100 shadow-2xl flex flex-col justify-between gap-6">
-      {/* Background Orbs & Lighting */}
-      <div className="absolute -right-10 -top-10 w-72 h-72 rounded-full bg-purple-600/20 blur-3xl pointer-events-none" />
-      <div className="absolute right-1/3 -bottom-10 w-56 h-56 rounded-full bg-cyan-500/15 blur-2xl pointer-events-none" />
-
-      {/* Main Row: Greeting & Quick Actions */}
-      <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-        <div className="space-y-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs font-semibold uppercase tracking-wider">
-            <Sparkles className="w-3.5 h-3.5 text-purple-400" />
-            ConnectMavai Collaboration OS
-          </div>
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-white flex items-center gap-3">
-            {getTimeOfDayGreeting()}, {getCleanName()} <span className="animate-bounce inline-block">👋</span>
-          </h1>
-          <p className="text-xs sm:text-sm text-slate-300 font-medium max-w-xl leading-relaxed">
-            Welcome back to your team command center. Here is your daily productivity overview and quick launch tools.
-          </p>
-        </div>
-
-        {/* Quick Actions Bar */}
-        <div className="flex flex-wrap items-center gap-3 shrink-0">
-          <Button
-            onClick={onOpenCreateWorkspace}
-            variant="primary"
-            size="md"
-            icon={Plus}
-          >
-            Create Workspace
-          </Button>
-          <Button
-            onClick={onOpenJoinWorkspace}
-            variant="secondary"
-            size="md"
-            icon={Key}
-          >
-            Join Workspace
-          </Button>
-          <Button
-            onClick={onOpenMembers}
-            variant="outline"
-            size="md"
-            icon={Users}
-          >
-            Invite Members
-          </Button>
+    <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#141233] via-[#1A184D] to-[#120F2E] border border-purple-500/30 p-6 md:p-8 text-slate-100 shadow-2xl flex flex-col justify-between min-h-[220px]">
+      {/* Background Decorative Planets & Glow */}
+      <div className="absolute right-12 top-1/2 -translate-y-1/2 w-64 h-64 pointer-events-none opacity-90 hidden md:block">
+        {/* Rocket Graphic Overlay */}
+        <div className="relative w-full h-full flex items-center justify-center">
+          <div className="w-48 h-48 rounded-full bg-purple-600/20 blur-3xl absolute" />
+          <div className="w-24 h-24 rounded-full bg-indigo-500/30 border border-purple-400/40 absolute -top-4 -right-4 blur-sm" />
+          <Rocket className="w-32 h-32 text-indigo-400 transform -rotate-45 drop-shadow-[0_0_35px_rgba(139,92,246,0.6)] animate-pulse" />
         </div>
       </div>
 
-      {/* Today's Context & Status Bar */}
-      <div className="relative z-10 pt-4 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-4 text-xs">
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-purple-500/10 border border-purple-500/30 text-purple-200 font-semibold text-xs">
-            <CheckSquare className="w-4 h-4 text-purple-400" />
-            <span>Today's Focus: <strong className="text-white">3 High Priority Tasks</strong></span>
-          </div>
-
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-800 text-slate-300 text-xs">
-            <Activity className="w-4 h-4 text-cyan-400" />
-            <span>Active Workspace: <strong className="text-white">{activeWorkspace?.name || 'Main Workspace'}</strong></span>
-          </div>
+      {/* Content Area */}
+      <div className="relative z-10 space-y-4 max-w-2xl text-left">
+        <div className="text-xs font-semibold text-slate-300 flex items-center gap-2">
+          <span>Good morning, {getCleanName()} 👋</span>
         </div>
 
-        <div className="flex items-center gap-2 text-xs text-slate-400 font-medium">
-          <Clock className="w-4 h-4 text-slate-500" />
-          <span>Last active: <span className="text-slate-200 font-semibold">Just now</span></span>
+        <h1 className="text-3xl md:text-4xl font-black tracking-tight text-white leading-tight">
+          Welcome back to ConnectMavai OS
+        </h1>
+
+        <p className="text-xs sm:text-sm text-slate-300 font-medium leading-relaxed">
+          Let’s continue building something amazing together.
+        </p>
+
+        {/* 4 Action Buttons */}
+        <div className="flex flex-wrap items-center gap-3 pt-2">
+          <button
+            onClick={onOpenCreateWorkspace}
+            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#6366F1] hover:bg-indigo-500 text-white font-bold text-xs shadow-lg shadow-indigo-500/30 transition-all"
+          >
+            <Plus className="w-4 h-4" />
+            <span>Create Workspace</span>
+          </button>
+
+          <button
+            onClick={onOpenJoinWorkspace}
+            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#111726] border border-[#1E283D] hover:border-purple-500/50 text-slate-200 font-bold text-xs transition-all"
+          >
+            <Play className="w-3.5 h-3.5 text-slate-300" />
+            <span>Join Workspace</span>
+          </button>
+
+          <button
+            onClick={onOpenMembers}
+            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#111726] border border-[#1E283D] hover:border-purple-500/50 text-slate-200 font-bold text-xs transition-all"
+          >
+            <Users className="w-4 h-4 text-slate-300" />
+            <span>Invite Members</span>
+          </button>
+
+          <button
+            onClick={onOpenCreateWorkspace}
+            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold text-xs shadow-lg shadow-purple-500/30 transition-all"
+          >
+            <Sparkles className="w-4 h-4 text-cyan-300" />
+            <span>Ask AI</span>
+          </button>
         </div>
       </div>
     </div>
